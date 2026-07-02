@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="律师个人介绍单页网站，展示执业履历、业务领域、脱敏案例与普法文章。" />
+  <title>张笑律师 | 商务专业法律服务</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              50: "#f4f7fb",
+              100: "#e8eef6",
+              200: "#d6e0ec",
+              300: "#9eb2cc",
+              400: "#6f87a3",
+              500: "#415a77",
+              600: "#2d4463",
+              700: "#1f3554",
+              800: "#172943",
+              900: "#0d1b2a",
+              950: "#08111c"
+            },
+            gold: "#b59a63"
+          },
+          boxShadow: {
+            soft: "0 18px 45px rgba(13, 27, 42, 0.10)",
+            glow: "0 18px 50px rgba(181, 154, 99, 0.20)"
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --brand: #172943;
+      --brand-deep: #0d1b2a;
+      --accent: #b59a63;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 260ms ease, transform 260ms ease;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hero-line {
+      opacity: 0;
+      transform: translateY(12px);
+      animation: lineIn 280ms ease forwards;
+    }
+
+    .hero-line:nth-child(2) { animation-delay: 90ms; }
+    .hero-line:nth-child(3) { animation-delay: 180ms; }
+    .hero-line:nth-child(4) { animation-delay: 250ms; }
+
+    @keyframes lineIn {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .scale-spin {
+      animation: calmRotate 9s linear infinite;
+      transform-origin: 50% 50%;
+    }
+
+    @keyframes calmRotate {
+      from { transform: rotate(-4deg); }
+      50% { transform: rotate(4deg); }
+      to { transform: rotate(-4deg); }
+    }
+
+    .btn-fill {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+    }
+
+    .btn-fill::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 0;
+      background: rgba(181, 154, 99, 0.18);
+      transition: width 260ms ease;
+      z-index: -1;
+    }
+
+    .btn-fill:hover::before {
+      width: 100%;
+    }
+
+    .gradient-border {
+      border: 1px solid rgba(158, 178, 204, 0.35);
+      transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+    }
+
+    .gradient-border:hover {
+      transform: translateY(-5px) scale(1.01);
+      border-color: rgba(181, 154, 99, 0.72);
+      box-shadow: 0 18px 46px rgba(23, 41, 67, 0.14), 0 0 0 1px rgba(181, 154, 99, 0.16);
+    }
+
+    .case-card {
+      transition: opacity 220ms ease, transform 220ms ease;
+    }
+
+    .case-card.is-hiding {
+      opacity: 0;
+      transform: translateY(10px) scale(0.98);
+    }
+
+    .accordion-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 280ms ease;
+    }
+  </style>
+</head>
+<body class="bg-navy-50 text-navy-900 antialiased transition-colors duration-300 dark:bg-navy-900 dark:text-navy-50">
+  <!-- Fixed navigation with dynamic opacity, theme switch, mobile menu, and smooth anchors. -->
+  <header id="siteHeader" class="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-white/78 backdrop-blur-xl transition-all duration-300 dark:bg-navy-900/72">
+    <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8" aria-label="主导航">
+      <a href="#home" class="group flex items-center gap-3">
+        <span class="grid h-10 w-10 place-items-center rounded border border-gold/45 bg-navy-900 text-gold shadow-soft dark:bg-white/5">
+          <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 3v18M6 7h12M7 7l-4 7h8L7 7Zm10 0-4 7h8l-4-7Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span>
+          <span class="block text-sm font-semibold tracking-wide">林知远律师</span>
+          <span class="block text-xs text-navy-500 dark:text-navy-300">民商事争议与家事法律</span>
+        </span>
+      </a>
+
+      <div class="hidden items-center gap-7 text-sm font-medium text-navy-700 dark:text-navy-100 md:flex">
+        <a class="nav-link hover:text-gold" href="#profile">履历</a>
+        <a class="nav-link hover:text-gold" href="#services">业务</a>
+        <a class="nav-link hover:text-gold" href="#cases">案例</a>
+        <a class="nav-link hover:text-gold" href="#articles">普法</a>
+        <a class="nav-link hover:text-gold" href="#consult">咨询</a>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="themeToggle" class="rounded border border-navy-300/70 px-3 py-2 text-sm transition hover:scale-105 hover:border-gold hover:text-gold dark:border-white/15" type="button" aria-label="切换明暗主题">
+          <span id="themeIcon">深色</span>
+        </button>
+        <button id="menuToggle" class="rounded border border-navy-300/70 p-2 transition hover:scale-105 hover:border-gold md:hidden dark:border-white/15" type="button" aria-label="展开移动端菜单" aria-expanded="false">
+          <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </nav>
+    <div id="mobileMenu" class="max-h-0 overflow-hidden border-t border-navy-200 bg-white/95 transition-all duration-300 md:hidden dark:border-white/10 dark:bg-navy-900/95">
+      <div class="mx-auto grid max-w-7xl gap-1 px-5 py-3 text-sm">
+        <a class="mobile-link rounded px-3 py-3 hover:bg-navy-100 dark:hover:bg-white/10" href="#profile">个人履历</a>
+        <a class="mobile-link rounded px-3 py-3 hover:bg-navy-100 dark:hover:bg-white/10" href="#services">业务领域</a>
+        <a class="mobile-link rounded px-3 py-3 hover:bg-navy-100 dark:hover:bg-white/10" href="#cases">案件库</a>
+        <a class="mobile-link rounded px-3 py-3 hover:bg-navy-100 dark:hover:bg-white/10" href="#articles">普法文章</a>
+        <a class="mobile-link rounded px-3 py-3 hover:bg-navy-100 dark:hover:bg-white/10" href="#consult">预约咨询</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero animation section. Replace the name and statistics here. -->
+    <section id="home" class="relative overflow-hidden pt-28">
+      <div class="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_top_left,rgba(181,154,99,0.16),transparent_32%),linear-gradient(135deg,#f4f7fb_0%,#e8eef6_52%,#ffffff_100%)] dark:bg-[radial-gradient(circle_at_top_left,rgba(181,154,99,0.15),transparent_30%),linear-gradient(135deg,#0d1b2a_0%,#172943_55%,#0b1421_100%)]"></div>
+      <div class="mx-auto grid min-h-[720px] max-w-7xl items-center gap-10 px-5 pb-16 lg:grid-cols-[1.05fr_0.95fr] lg:px-8">
+        <div>
+          <p class="hero-line mb-4 text-sm font-semibold uppercase tracking-[0.28em] text-gold">Civil & Family Law</p>
+          <h1 class="hero-line max-w-3xl text-4xl font-semibold leading-tight text-navy-900 sm:text-5xl lg:text-6xl dark:text-white">林知远律师</h1>
+          <p class="hero-line mt-5 max-w-2xl text-lg leading-8 text-navy-700 dark:text-navy-100">
+            十一年民商事与家事法律服务经验，长期处理婚姻家事、劳动争议、民间借贷、交通事故等纠纷，注重事实梳理、证据组织与合规沟通。
+          </p>
+          <div class="hero-line mt-8 flex flex-col gap-3 sm:flex-row">
+            <a href="#cases" class="btn-fill rounded bg-navy-800 px-6 py-3 text-center text-sm font-semibold text-white shadow-soft transition hover:scale-[1.02] hover:bg-navy-900 dark:bg-white dark:text-navy-900">查看脱敏案例</a>
+            <a href="#consult" class="btn-fill rounded border border-navy-400 px-6 py-3 text-center text-sm font-semibold text-navy-800 transition hover:scale-[1.02] hover:border-gold hover:text-gold dark:border-white/30 dark:text-white">领取法律模板</a>
+          </div>
+          <div class="hero-line mt-10 grid max-w-xl grid-cols-3 gap-3 text-center">
+            <div class="rounded border border-navy-200 bg-white/65 p-4 shadow-soft dark:border-white/10 dark:bg-white/5">
+              <strong class="block text-2xl text-navy-900 dark:text-white">11年</strong>
+              <span class="text-xs text-navy-500 dark:text-navy-300">法律服务经验</span>
+            </div>
+            <div class="rounded border border-navy-200 bg-white/65 p-4 shadow-soft dark:border-white/10 dark:bg-white/5">
+              <strong class="block text-2xl text-navy-900 dark:text-white">4类</strong>
+              <span class="text-xs text-navy-500 dark:text-navy-300">核心业务方向</span>
+            </div>
+            <div class="rounded border border-navy-200 bg-white/65 p-4 shadow-soft dark:border-white/10 dark:bg-white/5">
+              <strong class="block text-2xl text-navy-900 dark:text-white">合规</strong>
+              <span class="text-xs text-navy-500 dark:text-navy-300">普法与咨询</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal relative mx-auto w-full max-w-md">
+          <div class="rounded border border-white/50 bg-white/72 p-8 shadow-soft backdrop-blur dark:border-white/10 dark:bg-white/5">
+            <svg class="scale-spin mx-auto h-72 w-72 text-gold" viewBox="0 0 240 240" fill="none" aria-label="法律天平动画">
+              <circle cx="120" cy="120" r="94" stroke="currentColor" stroke-width="2" opacity="0.22"/>
+              <path d="M120 50v132M82 74h76M92 182h56M70 204h100" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+              <path d="M82 74 50 132h64L82 74Zm76 0-32 58h64l-32-58Z" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+              <path d="M50 132c6 15 20 24 32 24s26-9 32-24M126 132c6 15 20 24 32 24s26-9 32-24" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+            </svg>
+            <div class="mt-4 text-center">
+              <p class="text-sm uppercase tracking-[0.24em] text-gold">Evidence · Strategy · Compliance</p>
+              <p class="mt-2 text-sm leading-6 text-navy-600 dark:text-navy-200">以清晰的证据路径和可理解的法律建议，帮助当事人稳妥处理争议。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive timeline. -->
+    <section id="profile" class="py-20">
+      <div class="mx-auto max-w-7xl px-5 lg:px-8">
+        <div class="reveal max-w-3xl">
+          <p class="text-sm font-semibold uppercase tracking-[0.24em] text-gold">Professional Path</p>
+          <h2 class="mt-3 text-3xl font-semibold text-navy-900 sm:text-4xl dark:text-white">个人履历时间轴</h2>
+          <p class="mt-4 leading-7 text-navy-600 dark:text-navy-200">从实务训练到独立执业，再到长期深耕民商事与家事争议，服务过程始终强调合规、审慎与充分沟通。</p>
+        </div>
+
+        <div class="mt-12 grid gap-6">
+          <article class="reveal group grid gap-4 rounded border border-navy-200 bg-white p-6 shadow-soft transition hover:scale-[1.01] hover:border-gold hover:shadow-glow md:grid-cols-[160px_1fr] dark:border-white/10 dark:bg-white/5">
+            <div class="flex items-center gap-3 text-gold">
+              <span class="h-4 w-4 rounded-full border-4 border-gold bg-white transition group-hover:scale-125 dark:bg-navy-900"></span>
+              <strong>2014 - 2016</strong>
+            </div>
+            <div>
+              <h3 class="text-xl font-semibold">律所实习与基础诉讼训练</h3>
+              <p class="mt-2 leading-7 text-navy-600 dark:text-navy-200">参与合同、婚姻家事、侵权责任等案件材料整理，熟悉立案、证据交换、庭审准备与文书写作流程。</p>
+            </div>
+          </article>
+          <article class="reveal group grid gap-4 rounded border border-navy-200 bg-white p-6 shadow-soft transition hover:scale-[1.01] hover:border-gold hover:shadow-glow md:grid-cols-[160px_1fr] dark:border-white/10 dark:bg-white/5">
+            <div class="flex items-center gap-3 text-gold">
+              <span class="h-4 w-4 rounded-full border-4 border-gold bg-white transition group-hover:scale-125 dark:bg-navy-900"></span>
+              <strong>2017 - 2020</strong>
+            </div>
+            <div>
+              <h3 class="text-xl font-semibold">独立承办民事争议案件</h3>
+              <p class="mt-2 leading-7 text-navy-600 dark:text-navy-200">持续办理劳动争议、民间借贷、交通事故等案件，形成“事实清单、证据目录、风险提示”三步工作法。</p>
+            </div>
+          </article>
+          <article class="reveal group grid gap-4 rounded border border-navy-200 bg-white p-6 shadow-soft transition hover:scale-[1.01] hover:border-gold hover:shadow-glow md:grid-cols-[160px_1fr] dark:border-white/10 dark:bg-white/5">
+            <div class="flex items-center gap-3 text-gold">
+              <span class="h-4 w-4 rounded-full border-4 border-gold bg-white transition group-hover:scale-125 dark:bg-navy-900"></span>
+              <strong>2021 - 至今</strong>
+            </div>
+            <div>
+              <h3 class="text-xl font-semibold">深耕家事与民商事综合解决</h3>
+              <p class="mt-2 leading-7 text-navy-600 dark:text-navy-200">关注家庭财产、劳动关系、债权债务与损害赔偿的交叉问题，提供诉前评估、谈判协助与诉讼代理服务。</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Four service cards. -->
+    <section id="services" class="bg-white py-20 dark:bg-navy-800/60">
+      <div class="mx-auto max-w-7xl px-5 lg:px-8">
+        <div class="reveal flex flex-col justify-between gap-5 md:flex-row md:items-end">
+          <div>
+            <p class="text-sm font-semibold uppercase tracking-[0.24em] text-gold">Practice Areas</p>
+            <h2 class="mt-3 text-3xl font-semibold sm:text-4xl">四大业务领域</h2>
+          </div>
+          <p class="max-w-xl leading-7 text-navy-600 dark:text-navy-200">所有服务均以事实和证据为基础，充分提示风险，不对个案结果作不当承诺。</p>
+        </div>
+
+        <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <article class="reveal gradient-border rounded bg-navy-50 p-6 dark:bg-white/5">
+            <div class="mb-5 grid h-12 w-12 place-items-center rounded bg-navy-800 text-gold dark:bg-white/10">
+              <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10Z" stroke="currentColor" stroke-width="1.7"/></svg>
+            </div>
+            <h3 class="text-xl font-semibold">婚姻家事</h3>
+            <p class="mt-3 text-sm leading-6 text-navy-600 dark:text-navy-200">离婚协商、抚养权、财产分割、继承安排与家庭协议审查。</p>
+          </article>
+          <article class="reveal gradient-border rounded bg-navy-50 p-6 dark:bg-white/5">
+            <div class="mb-5 grid h-12 w-12 place-items-center rounded bg-navy-800 text-gold dark:bg-white/10">
+              <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m-12 4h16m-17-4h18v12H3V7Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+            </div>
+            <h3 class="text-xl font-semibold">劳动纠纷</h3>
+            <p class="mt-3 text-sm leading-6 text-navy-600 dark:text-navy-200">劳动合同、工资社保、违法解除、竞业限制与仲裁诉讼。</p>
+          </article>
+          <article class="reveal gradient-border rounded bg-navy-50 p-6 dark:bg-white/5">
+            <div class="mb-5 grid h-12 w-12 place-items-center rounded bg-navy-800 text-gold dark:bg-white/10">
+              <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 8h16M6 4h12v16H6V4Zm3 8h6m-6 4h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            </div>
+            <h3 class="text-xl font-semibold">民间借贷</h3>
+            <p class="mt-3 text-sm leading-6 text-navy-600 dark:text-navy-200">借款证据整理、利息核算、担保责任、诉前催告与执行线索。</p>
+          </article>
+          <article class="reveal gradient-border rounded bg-navy-50 p-6 dark:bg-white/5">
+            <div class="mb-5 grid h-12 w-12 place-items-center rounded bg-navy-800 text-gold dark:bg-white/10">
+              <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 17h14M7 17a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm10 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM4 17l2-7h12l2 7M8 10l1.5-4h5L16 10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h3 class="text-xl font-semibold">交通事故</h3>
+            <p class="mt-3 text-sm leading-6 text-navy-600 dark:text-navy-200">责任认定、医疗与误工损失、伤残评估、保险理赔协商。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filterable case library. Add or remove case cards by editing data-category. -->
+    <section id="cases" class="py-20">
+      <div class="mx-auto max-w-7xl px-5 lg:px-8">
+        <div class="reveal max-w-3xl">
+          <p class="text-sm font-semibold uppercase tracking-[0.24em] text-gold">Case Library</p>
+          <h2 class="mt-3 text-3xl font-semibold sm:text-4xl">可筛选交互案件库</h2>
+          <p class="mt-4 leading-7 text-navy-600 dark:text-navy-200">以下案例均已脱敏处理，仅用于法律知识科普和思路展示，不构成对类似案件结果的承诺。</p>
+        </div>
+
+        <div class="reveal mt-8 flex flex-wrap gap-3" role="tablist" aria-label="案件分类筛选">
+          <button class="filter-btn rounded-full border border-gold bg-gold px-5 py-2 text-sm font-semibold text-navy-900 transition hover:scale-105" data-filter="all" type="button">全部</button>
+          <button class="filter-btn rounded-full border border-navy-300 px-5 py-2 text-sm font-semibold transition hover:scale-105 hover:border-gold dark:border-white/20" data-filter="婚姻家事" type="button">婚姻家事</button>
+          <button class="filter-btn rounded-full border border-navy-300 px-5 py-2 text-sm font-semibold transition hover:scale-105 hover:border-gold dark:border-white/20" data-filter="劳动纠纷" type="button">劳动纠纷</button>
+          <button class="filter-btn rounded-full border border-navy-300 px-5 py-2 text-sm font-semibold transition hover:scale-105 hover:border-gold dark:border-white/20" data-filter="民间借贷" type="button">民间借贷</button>
+          <button class="filter-btn rounded-full border border-navy-300 px-5 py-2 text-sm font-semibold transition hover:scale-105 hover:border-gold dark:border-white/20" data-filter="交通事故" type="button">交通事故</button>
+        </div>
+
+        <div id="caseGrid" class="mt-10 grid gap-5 lg:grid-cols-2">
+          <article class="case-card reveal rounded border border-navy-200 bg-white p-6 shadow-soft dark:border-white/10 dark:bg-white/5" data-category="婚姻家事">
+            <span class="rounded-full bg-navy-100 px-3 py-1 text-xs font-semibold text-navy-700 dark:bg-white/10 dark:text-navy-100">婚姻家事</span>
+            <h3 class="mt-4 text-xl font-semibold">夫妻共同财产范围争议</h3>
+            <p class="mt-3 text-sm leading-6 text-navy-600 dark:text-navy-200"><strong>案情：</strong>双方对婚后购置房产、车辆及经营收益归属存在分歧。</p>
+            <p class="mt-2 text-sm leading-6 text-navy-600 dark:text-navy-200"><strong>办案思路：</strong>按时间线梳理出资来源、产权登记、贷款流水与经营账目，区分个人财产与共同财产线索。</p>
+            <p class="mt-2 text-sm leading-6 text-navy-600 dark:text-navy-200"><strong>最终结果：</strong>双方在充分了解风险后达成分割方案，并完成后续履行安排。</p>
+            <p class="mt-2 text-sm leading-6 text-navy-600 dark:text-navy-200"><strong>普法提示：</strong>家庭重大财产安排应保留付款凭证、协议文本和沟通记录。</p>
+          </article>
+          <article class="case-card reveal rounded border border-navy-200 bg-white p-6 shadow-soft dark:border-white/10 dark:bg-white/5" data-category="劳动纠纷">
+            <span class="rounded-full bg-navy-100 px-3 py-1 text-xs font-semibold text-navy-700 dark:bg-white/10 dark:text-navy-100">劳动纠纷</span>
+            <h3 class="mt-4 text-xl font-semibold">解除劳动合同补偿争议</h3>
+            <p class="mt-3 text-sm leading-6 text-navy-600 dark:text-navy-200"><strong>案情：</strong>员工离职后对解除原因、工资结算和补偿金额存在异议。</p>
+            <p class="mt-2 text-sm leading-6 text-navy-600 dark:text-navy-200"><strong>办案思路：</strong>核对劳动合同、考勤、工资流水及解除通知，明确举证责任与仲裁请求范围。</p>
+            <p class="mt-2 text-sm leading-6 text-navy-600 dark:text-navy-200"><strong>最终结果：</strong>双方确认工资差额和补偿项目，以调解方式完成支付。</p>
+            <p class="mt-2 text-sm leading-6 text-navy-600 dark:text-navy-200"><strong>普法提示：</strong>解除通知、工作交接和工资明细应完整保存。</p>
+          </article>
+          <article class="case-card reveal rounded border border-navy-200 bg-white p-6 shadow-soft dark:border-white/10 dark:bg-white/5" data-category="民间借贷">
+            <span class="rounded-full bg-navy-100 px-3 py-1 text-xs font-semibold text-navy-700 dark:bg-white/10 dark:text-navy-100">民间借贷</span>
+            <h3 class="mt-4 text-xl font-semibold">借款本金与利息核算争议</h3>
+            <p class="mt-3 text-sm leading-6 text-navy-600 dark:text-navy-200"><strong>案情：</strong>出借人与借款人对还款记录、利息计算和剩余本金数额存在分歧。</p>
+            <p class="mt-2 text-sm leading-6 text-navy-600 dark:text-navy-200"><strong>办案思路：</strong>整理转账流水、聊天确认、借条文本和还款节点，制作本息核算表。</p>
+            <p class="mt-2 text-sm leading-6 text-navy-600 dark:text-navy-200"><strong>最终结果：</strong>争议金额被清晰界定，后续按分期方案处理。</p>
+            <p class="mt-2 text-sm leading-6 text-navy-600 dark:text-navy-200"><strong>普法提示：</strong>借款用途、交付方式、利率和还款时间应写清楚。</p>
+          </article>
+          <article class="case-card reveal rounded border border-navy-200 bg-white p-6 shadow-soft dark:border-white/10 dark:bg-white/5" data-category="交通事故">
+            <span class="rounded-full bg-navy-100 px-3 py-1 text-xs font-semibold text-navy-700 dark:bg-white/10 dark:text-navy-100">交通事故</span>
+            <h3 class="mt-4 text-xl font-semibold">交通事故损失赔偿协商</h3>
+            <p class="mt-3 text-sm leading-6 text-navy-600 dark:text-navy-200"><strong>案情：</strong>事故后当事人对医疗费、误工费、护理费及车辆损失存在争议。</p>
+            <p class="mt-2 text-sm leading-6 text-navy-600 dark:text-navy-200"><strong>办案思路：</strong>结合责任认定书、病历票据、收入证明和保险条款，分项测算合理损失。</p>
+            <p class="mt-2 text-sm leading-6 text-navy-600 dark:text-navy-200"><strong>最终结果：</strong>赔偿项目和支付流程被明确，减少后续履行争议。</p>
+            <p class="mt-2 text-sm leading-6 text-navy-600 dark:text-navy-200"><strong>普法提示：</strong>事故发生后应及时报警、就医并留存票据材料。</p>
+          </article>
+          <article class="case-card reveal rounded border border-navy-200 bg-white p-6 shadow-soft dark:border-white/10 dark:bg-white/5" data-category="婚姻家事">
+            <span class="rounded-full bg-navy-100 px-3 py-1 text-xs font-semibold text-navy-700 dark:bg-white/10 dark:text-navy-100">婚姻家事</span>
+            <h3 class="mt-4 text-xl font-semibold">子女抚养安排沟通</h3>
+            <p class="mt-3 text-sm leading-6 text-navy-600 dark:text-navy-200"><strong>案情：</strong>父母就未成年子女生活安排、探望方式和教育费用分担产生分歧。</p>
+            <p class="mt-2 text-sm leading-6 text-navy-600 dark:text-navy-200"><strong>办案思路：</strong>围绕子女稳定生活、教育连续性和双方照护能力整理材料，推动可执行方案。</p>
+            <p class="mt-2 text-sm leading-6 text-navy-600 dark:text-navy-200"><strong>最终结果：</strong>双方形成探望时间和费用分担清单，并保留调整机制。</p>
+            <p class="mt-2 text-sm leading-6 text-navy-600 dark:text-navy-200"><strong>普法提示：</strong>抚养安排应优先关注未成年子女利益和方案可执行性。</p>
+          </article>
+          <article class="case-card reveal rounded border border-navy-200 bg-white p-6 shadow-soft dark:border-white/10 dark:bg-white/5" data-category="劳动纠纷">
+            <span class="rounded-full bg-navy-100 px-3 py-1 text-xs font-semibold text-navy-700 dark:bg-white/10 dark:text-navy-100">劳动纠纷</span>
+            <h3 class="mt-4 text-xl font-semibold">加班费证据整理争议</h3>
+            <p class="mt-3 text-sm leading-6 text-navy-600 dark:text-navy-200"><strong>案情：</strong>劳动者主张长期加班，企业对加班审批和工作时长提出不同意见。</p>
+            <p class="mt-2 text-sm leading-6 text-navy-600 dark:text-navy-200"><strong>办案思路：</strong>整理考勤、排班、工作邮件、系统记录和工资结构，评估证明力。</p>
+            <p class="mt-2 text-sm leading-6 text-navy-600 dark:text-navy-200"><strong>最终结果：</strong>争议焦点收窄，双方围绕可核实期间进行协商处理。</p>
+            <p class="mt-2 text-sm leading-6 text-navy-600 dark:text-navy-200"><strong>普法提示：</strong>加班管理应有审批、记录和工资支付对应关系。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Legal education accordion. -->
+    <section id="articles" class="bg-white py-20 dark:bg-navy-800/60">
+      <div class="mx-auto max-w-7xl px-5 lg:px-8">
+        <div class="reveal max-w-3xl">
+          <p class="text-sm font-semibold uppercase tracking-[0.24em] text-gold">Legal Notes</p>
+          <h2 class="mt-3 text-3xl font-semibold sm:text-4xl">普法文章折叠面板</h2>
+          <p class="mt-4 leading-7 text-navy-600 dark:text-navy-200">点击卡片查看完整内容。文章仅为一般法律信息，具体事项建议结合材料单独评估。</p>
+        </div>
+
+        <div class="mt-10 grid gap-4">
+          <article class="reveal rounded border border-navy-200 bg-navy-50 dark:border-white/10 dark:bg-white/5">
+            <button class="accordion-toggle flex w-full items-center justify-between gap-4 p-6 text-left transition hover:bg-white/70 dark:hover:bg-white/10" type="button" aria-expanded="false">
+              <span>
+                <strong class="block text-lg">签订借条时应写清哪些内容？</strong>
+                <span class="mt-1 block text-sm text-navy-500 dark:text-navy-300">本金、交付方式、利率、还款时间、担保安排</span>
+              </span>
+              <span class="accordion-icon text-2xl text-gold transition">+</span>
+            </button>
+            <div class="accordion-content">
+              <p class="px-6 pb-6 leading-7 text-navy-600 dark:text-navy-200">借条不宜只写“借到多少钱”。建议明确出借人、借款人身份信息，写清款项交付方式、借款用途、利息标准、还款期限、逾期责任及担保人信息。转账凭证、聊天确认和还款记录要与借条共同保存，避免后续因金额和期限产生争议。</p>
+            </div>
+          </article>
+          <article class="reveal rounded border border-navy-200 bg-navy-50 dark:border-white/10 dark:bg-white/5">
+            <button class="accordion-toggle flex w-full items-center justify-between gap-4 p-6 text-left transition hover:bg-white/70 dark:hover:bg-white/10" type="button" aria-expanded="false">
+              <span>
+                <strong class="block text-lg">劳动合同解除前要注意什么？</strong>
+                <span class="mt-1 block text-sm text-navy-500 dark:text-navy-300">解除依据、通知流程、工资结算、交接记录</span>
+              </span>
+              <span class="accordion-icon text-2xl text-gold transition">+</span>
+            </button>
+            <div class="accordion-content">
+              <p class="px-6 pb-6 leading-7 text-navy-600 dark:text-navy-200">用人单位和劳动者都应重视解除依据与程序。解除通知应尽量采用可留痕方式，工资、假期、社保、公积金和工作交接应形成书面确认。若涉及严重违纪、绩效不合格、医疗期等情形，需要特别注意证据完整性和规章制度的合法有效性。</p>
+            </div>
+          </article>
+          <article class="reveal rounded border border-navy-200 bg-navy-50 dark:border-white/10 dark:bg-white/5">
+            <button class="accordion-toggle flex w-full items-center justify-between gap-4 p-6 text-left transition hover:bg-white/70 dark:hover:bg-white/10" type="button" aria-expanded="false">
+              <span>
+                <strong class="block text-lg">交通事故后如何保留材料？</strong>
+                <span class="mt-1 block text-sm text-navy-500 dark:text-navy-300">责任认定、医疗票据、误工证明、保险沟通记录</span>
+              </span>
+              <span class="accordion-icon text-2xl text-gold transition">+</span>
+            </button>
+            <div class="accordion-content">
+              <p class="px-6 pb-6 leading-7 text-navy-600 dark:text-navy-200">事故发生后应及时报警并保留现场照片、责任认定书、病历、检查报告、发票、误工证明、护理证明和车辆维修材料。与保险公司或对方当事人的沟通也应保存记录。材料完整有助于明确赔偿项目，但具体金额仍需结合责任比例和证据情况判断。</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Consultation conversion area. -->
+    <section id="consult" class="py-20">
+      <div class="mx-auto max-w-7xl px-5 lg:px-8">
+        <div class="reveal overflow-hidden rounded bg-gradient-to-br from-navy-900 via-navy-800 to-navy-700 px-6 py-12 text-white shadow-soft sm:px-10 lg:px-16">
+          <div class="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-center">
+            <div>
+              <p class="text-sm font-semibold uppercase tracking-[0.24em] text-gold">Consultation</p>
+              <h2 class="mt-3 text-3xl font-semibold sm:text-4xl">领取免费法律模板，先把材料整理清楚</h2>
+              <p class="mt-4 max-w-2xl leading-7 text-navy-100">可领取借条要素清单、劳动解除材料清单、交通事故证据清单。模板仅用于自查，不替代个案法律意见。</p>
+            </div>
+            <a href="mailto:lawyer@example.com?subject=领取法律模板" class="btn-fill inline-flex items-center justify-center rounded bg-gold px-7 py-4 text-sm font-semibold text-navy-900 shadow-glow transition hover:scale-105 hover:bg-white">立即领取模板</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-navy-200 bg-white py-10 dark:border-white/10 dark:bg-navy-950">
+    <div class="mx-auto grid max-w-7xl gap-6 px-5 text-sm leading-7 text-navy-600 md:grid-cols-[1.2fr_0.8fr] lg:px-8 dark:text-navy-200">
+      <div>
+        <strong class="text-navy-900 dark:text-white">合规声明</strong>
+        <p class="mt-2">本网站内容为律师个人介绍及法律知识普及，不构成正式法律意见。案例均已脱敏，仅供理解法律思路参考。律师服务需结合具体事实、证据和法律规定进行评估，不对个案结果作不当承诺。</p>
+      </div>
+      <div class="md:text-right">
+        <p>咨询邮箱：lawyer@example.com</p>
+        <p>办公地点：请替换为实际城市与律所地址</p>
+        <p class="mt-2">© <span id="year"></span> 林知远律师. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Theme memory: respects saved user choice first, then system preference.
+    const root = document.documentElement;
+    const themeToggle = document.getElementById("themeToggle");
+    const themeIcon = document.getElementById("themeIcon");
+    const savedTheme = localStorage.getItem("lawyer-site-theme");
+    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+    function applyTheme(theme) {
+      root.classList.toggle("dark", theme === "dark");
+      themeIcon.textContent = theme === "dark" ? "浅色" : "深色";
+      localStorage.setItem("lawyer-site-theme", theme);
+    }
+
+    applyTheme(savedTheme || (prefersDark ? "dark" : "light"));
+
+    themeToggle.addEventListener("click", () => {
+      applyTheme(root.classList.contains("dark") ? "light" : "dark");
+      updateHeader();
+    });
+
+    // Header opacity and compact shadow change on scroll.
+    const header = document.getElementById("siteHeader");
+    function updateHeader() {
+      const scrolled = window.scrollY > 24;
+      header.classList.toggle("shadow-soft", scrolled);
+      header.style.backgroundColor = scrolled
+        ? (root.classList.contains("dark") ? "rgba(13, 27, 42, 0.9)" : "rgba(255, 255, 255, 0.92)")
+        : (root.classList.contains("dark") ? "rgba(13, 27, 42, 0.72)" : "rgba(255, 255, 255, 0.78)");
+    }
+    window.addEventListener("scroll", updateHeader, { passive: true });
+    updateHeader();
+
+    // Mobile menu animation.
+    const menuToggle = document.getElementById("menuToggle");
+    const mobileMenu = document.getElementById("mobileMenu");
+    const mobileLinks = document.querySelectorAll(".mobile-link");
+
+    function closeMenu() {
+      mobileMenu.style.maxHeight = "0px";
+      menuToggle.setAttribute("aria-expanded", "false");
+    }
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+      mobileMenu.style.maxHeight = isOpen ? "0px" : `${mobileMenu.scrollHeight}px`;
+      menuToggle.setAttribute("aria-expanded", String(!isOpen));
+    });
+
+    mobileLinks.forEach(link => link.addEventListener("click", closeMenu));
+
+    // Smooth anchor jump with header offset.
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener("click", event => {
+        const target = document.querySelector(anchor.getAttribute("href"));
+        if (!target) return;
+        event.preventDefault();
+        const top = target.getBoundingClientRect().top + window.scrollY - 84;
+        window.scrollTo({ top, behavior: "smooth" });
+      });
+    });
+
+    // Scroll-triggered reveal: elements animate only when entering the viewport.
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.16 });
+
+    document.querySelectorAll(".reveal").forEach(element => observer.observe(element));
+
+    // Case category filtering with fade transition.
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const caseCards = document.querySelectorAll(".case-card");
+
+    function setActiveFilter(button) {
+      filterButtons.forEach(btn => {
+        btn.classList.remove("bg-gold", "text-navy-900", "border-gold");
+        btn.classList.add("border-navy-300", "dark:border-white/20");
+      });
+      button.classList.add("bg-gold", "text-navy-900", "border-gold");
+      button.classList.remove("border-navy-300", "dark:border-white/20");
+    }
+
+    filterButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        const filter = button.dataset.filter;
+        setActiveFilter(button);
+
+        caseCards.forEach(card => card.classList.add("is-hiding"));
+        window.setTimeout(() => {
+          caseCards.forEach(card => {
+            const shouldShow = filter === "all" || card.dataset.category === filter;
+            card.classList.toggle("hidden", !shouldShow);
+            if (shouldShow) {
+              window.setTimeout(() => card.classList.remove("is-hiding"), 20);
+            }
+          });
+        }, 210);
+      });
+    });
+
+    // Accordion with smooth max-height transition.
+    document.querySelectorAll(".accordion-toggle").forEach(button => {
+      button.addEventListener("click", () => {
+        const content = button.nextElementSibling;
+        const icon = button.querySelector(".accordion-icon");
+        const isOpen = button.getAttribute("aria-expanded") === "true";
+
+        button.setAttribute("aria-expanded", String(!isOpen));
+        content.style.maxHeight = isOpen ? "0px" : `${content.scrollHeight}px`;
+        icon.textContent = isOpen ? "+" : "−";
+        icon.style.transform = isOpen ? "rotate(0deg)" : "rotate(180deg)";
+      });
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
